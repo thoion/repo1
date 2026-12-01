@@ -14,7 +14,8 @@ int main() {
     const int M = 4;
     int x;
     int arr[N][M];
-    
+    const char* arr_nazv [M] {"Math", "English", "History", "Physics"};
+    const char* arr_nazv2 [M] {"Math", "English", "History", "Physics"};  
     printf("Введите количество учеников до %d\n ", N );
     scanf("%d", &x);
     while (N < x || x < 1) {
@@ -24,12 +25,16 @@ int main() {
 
     srand((unsigned int)time(0));
 
-    printf("Массив:\n");
-
+    for (int j = 0; j<M; j++){
+        printf("%-10s", arr_nazv[j]);
+    }
+    printf("\n");
     for (int i = 0; i < x; i++) {
         for (int j = 0; j < M; j++) {
             arr[i][j] = 1 + rand() % 5;
-            printf("%d ", arr[i][j]);
+        }
+        for (int j = 0; j<M; j++){
+            printf("%-10d", arr[i][j]);
         }
         printf("\n");
     }    
@@ -39,8 +44,8 @@ int main() {
     for (int j = 0; j < M; j++) {
         av[j] = average(arr, x, j);
 
-        printf("Средний балл по предмету %d: %.2f\n",
-               j + 1, av[j]);
+        printf("Средний балл по %s: %.2f\n",
+               arr_nazv2[j], av[j]);
 
         if (av[j] > max) {
             max = av[j];
@@ -52,7 +57,7 @@ int main() {
 
     for (int j = 0; j < M; j++) {
         if (av[j] == max) {
-            printf("Предмет %d\n", j + 1);
+            printf("%s\n", arr_nazv[j]);
         }
     }
     return 0;
